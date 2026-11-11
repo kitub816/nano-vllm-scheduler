@@ -464,7 +464,9 @@ def write_report(result, path):
     add("```bash\n.venv/bin/python -m benchmarks.fifo_hol_analysis --output-dir results_fifo_hol_final_20261102\n"
         ".venv/bin/python -m benchmarks.fifo_hol_analysis --report-from results_fifo_hol_final_20261102/analysis.json\n"
         ".venv/bin/python -m unittest discover -s tests -v\ngit diff --check\n```\n")
-    add("已有非空输出目录会报错，重跑分析需改用新目录；report-from只重生成中文报告。"
+    add("已有非空输出目录会报错，重跑分析需改用新目录；`--report-from`会重新生成中文报告，"
+        "并重写分析输出目录中的`observed_requests.csv`派生文件。"
+        "该命令不会重新运行GPU实验，也不会修改原始输入。"
         "所有模拟指标明确标为单次离线分支；没有端到端模拟结果，也没有宣称GPU性能提升。\n")
     target.write_text("\n".join(lines),encoding="utf-8")
 
